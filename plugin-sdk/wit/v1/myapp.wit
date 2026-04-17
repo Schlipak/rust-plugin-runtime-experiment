@@ -1,0 +1,38 @@
+package myapp:plugin-sdk@1.0.0;
+
+interface host {
+  log: func(message: string);
+  get-number: func() -> s32;
+}
+
+interface plugin {
+  type semver-prerelease = string;
+  type semver-build = string;
+
+  type unix-timestamp-seconds = u64;
+
+  record semver {
+    major: u16,
+    minor: u16,
+    patch: u16,
+    pre: option<semver-prerelease>,
+    build: option<semver-build>,
+  }
+
+  record plugin-info {
+    name: string,
+    version: semver,
+    build-time: option<unix-timestamp-seconds>,
+  }
+
+  on-load: func();
+  on-unload: func();
+
+  info: func() -> plugin-info;
+  run: func(input: string) -> result<string, string>;
+}
+
+world runtime-plugin {
+  import host;
+  export plugin;
+}
