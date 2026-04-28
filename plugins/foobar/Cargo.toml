@@ -13,8 +13,8 @@ chrono = "0.4.44"
 crate-type = ["cdylib"]
 
 [package.metadata.component]
-package = "myapp:foobar-plugin"
+package = "ledscape:foobar-plugin"
 
 [package.metadata.component.target]
 path = "../../plugin-sdk/wit/v1"
-world = "runtime-plugin"
+world = "ledscape-plugin"

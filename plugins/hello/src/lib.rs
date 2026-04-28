@@ -1,10 +1,10 @@
 #[allow(warnings)]
 mod bindings;
 
-use bindings::exports::myapp::plugin_sdk::plugin::Guest;
-use bindings::exports::myapp::plugin_sdk::plugin::PluginInfo;
-use bindings::exports::myapp::plugin_sdk::plugin::Semver;
-use bindings::myapp::plugin_sdk::host;
+use bindings::exports::ledscape::plugin_sdk::plugin::Guest;
+use bindings::exports::ledscape::plugin_sdk::plugin::PluginInfo;
+use bindings::exports::ledscape::plugin_sdk::plugin::Semver;
+use bindings::ledscape::plugin_sdk::host;
 
 impl Semver {
     pub fn new(major: u16, minor: u16, patch: u16) -> Self {

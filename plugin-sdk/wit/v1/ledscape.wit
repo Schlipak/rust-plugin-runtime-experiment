@@ -1,4 +1,4 @@
-package myapp:plugin-sdk@1.0.0;
+package ledscape:plugin-sdk@1.0.0;
 
 interface host {
   log: func(message: string);
@@ -6,6 +6,8 @@ interface host {
 }
 
 interface plugin {
+  type uuid = tuple<u64, u64>;
+
   type semver-prerelease = string;
   type semver-build = string;
 
@@ -32,7 +34,7 @@ interface plugin {
   run: func(input: string) -> result<string, string>;
 }
 
-world runtime-plugin {
+world ledscape-plugin {
   import host;
   export plugin;
 }

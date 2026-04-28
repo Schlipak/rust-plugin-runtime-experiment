@@ -3,7 +3,7 @@
 //   * runtime_path: "wit_bindgen_rt"
 #[rustfmt::skip]
 #[allow(dead_code, clippy::all)]
-pub mod myapp {
+pub mod ledscape {
     pub mod plugin_sdk {
         #[allow(dead_code, async_fn_in_trait, unused_imports, clippy::all)]
         pub mod host {
@@ -17,7 +17,7 @@ pub mod myapp {
                     let ptr0 = vec0.as_ptr().cast::<u8>();
                     let len0 = vec0.len();
                     #[cfg(target_arch = "wasm32")]
-                    #[link(wasm_import_module = "myapp:plugin-sdk/host@1.0.0")]
+                    #[link(wasm_import_module = "ledscape:plugin-sdk/host@1.0.0")]
                     unsafe extern "C" {
                         #[link_name = "log"]
                         fn wit_import1(_: *mut u8, _: usize);
@@ -33,7 +33,7 @@ pub mod myapp {
             pub fn get_number() -> i32 {
                 unsafe {
                     #[cfg(target_arch = "wasm32")]
-                    #[link(wasm_import_module = "myapp:plugin-sdk/host@1.0.0")]
+                    #[link(wasm_import_module = "ledscape:plugin-sdk/host@1.0.0")]
                     unsafe extern "C" {
                         #[link_name = "get-number"]
                         fn wit_import0() -> i32;
@@ -52,7 +52,7 @@ pub mod myapp {
 #[rustfmt::skip]
 #[allow(dead_code, clippy::all)]
 pub mod exports {
-    pub mod myapp {
+    pub mod ledscape {
         pub mod plugin_sdk {
             #[allow(dead_code, async_fn_in_trait, unused_imports, clippy::all)]
             pub mod plugin {
@@ -325,32 +325,32 @@ pub mod exports {
                     fn run(input: _rt::String) -> Result<_rt::String, _rt::String>;
                 }
                 #[doc(hidden)]
-                macro_rules! __export_myapp_plugin_sdk_plugin_1_0_0_cabi {
+                macro_rules! __export_ledscape_plugin_sdk_plugin_1_0_0_cabi {
                     ($ty:ident with_types_in $($path_to_types:tt)*) => {
                         const _ : () = { #[unsafe (export_name =
-                        "myapp:plugin-sdk/plugin@1.0.0#on-load")] unsafe extern "C" fn
+                        "ledscape:plugin-sdk/plugin@1.0.0#on-load")] unsafe extern "C" fn
                         export_on_load() { unsafe { $($path_to_types)*::
                         _export_on_load_cabi::<$ty > () } } #[unsafe (export_name =
-                        "myapp:plugin-sdk/plugin@1.0.0#on-unload")] unsafe extern "C" fn
-                        export_on_unload() { unsafe { $($path_to_types)*::
+                        "ledscape:plugin-sdk/plugin@1.0.0#on-unload")] unsafe extern "C"
+                        fn export_on_unload() { unsafe { $($path_to_types)*::
                         _export_on_unload_cabi::<$ty > () } } #[unsafe (export_name =
-                        "myapp:plugin-sdk/plugin@1.0.0#info")] unsafe extern "C" fn
+                        "ledscape:plugin-sdk/plugin@1.0.0#info")] unsafe extern "C" fn
                         export_info() -> * mut u8 { unsafe { $($path_to_types)*::
                         _export_info_cabi::<$ty > () } } #[unsafe (export_name =
-                        "cabi_post_myapp:plugin-sdk/plugin@1.0.0#info")] unsafe extern
+                        "cabi_post_ledscape:plugin-sdk/plugin@1.0.0#info")] unsafe extern
                         "C" fn _post_return_info(arg0 : * mut u8,) { unsafe {
                         $($path_to_types)*:: __post_return_info::<$ty > (arg0) } }
-                        #[unsafe (export_name = "myapp:plugin-sdk/plugin@1.0.0#run")]
+                        #[unsafe (export_name = "ledscape:plugin-sdk/plugin@1.0.0#run")]
                         unsafe extern "C" fn export_run(arg0 : * mut u8, arg1 : usize,)
                         -> * mut u8 { unsafe { $($path_to_types)*::
                         _export_run_cabi::<$ty > (arg0, arg1) } } #[unsafe (export_name =
-                        "cabi_post_myapp:plugin-sdk/plugin@1.0.0#run")] unsafe extern "C"
-                        fn _post_return_run(arg0 : * mut u8,) { unsafe {
+                        "cabi_post_ledscape:plugin-sdk/plugin@1.0.0#run")] unsafe extern
+                        "C" fn _post_return_run(arg0 : * mut u8,) { unsafe {
                         $($path_to_types)*:: __post_return_run::<$ty > (arg0) } } };
                     };
                 }
                 #[doc(hidden)]
-                pub(crate) use __export_myapp_plugin_sdk_plugin_1_0_0_cabi;
+                pub(crate) use __export_ledscape_plugin_sdk_plugin_1_0_0_cabi;
                 #[repr(align(8))]
                 struct _RetArea(
                     [::core::mem::MaybeUninit<
@@ -497,31 +497,31 @@ macro_rules! __export_runtime_plugin_impl {
     };
     ($ty:ident with_types_in $($path_to_types_root:tt)*) => {
         $($path_to_types_root)*::
-        exports::myapp::plugin_sdk::plugin::__export_myapp_plugin_sdk_plugin_1_0_0_cabi!($ty
-        with_types_in $($path_to_types_root)*:: exports::myapp::plugin_sdk::plugin);
+        exports::ledscape::plugin_sdk::plugin::__export_ledscape_plugin_sdk_plugin_1_0_0_cabi!($ty
+        with_types_in $($path_to_types_root)*:: exports::ledscape::plugin_sdk::plugin);
     };
 }
 #[doc(inline)]
 pub(crate) use __export_runtime_plugin_impl as export;
 #[cfg(target_arch = "wasm32")]
 #[unsafe(
-    link_section = "component-type:wit-bindgen:0.41.0:myapp:plugin-sdk@1.0.0:runtime-plugin:encoded world"
+    link_section = "component-type:wit-bindgen:0.41.0:ledscape:plugin-sdk@1.0.0:runtime-plugin:encoded world"
 )]
 #[doc(hidden)]
 #[allow(clippy::octal_escapes)]
-pub static __WIT_BINDGEN_COMPONENT_TYPE: [u8; 545] = *b"\
-\0asm\x0d\0\x01\0\0\x19\x16wit-component-encoding\x04\0\x07\x9c\x03\x01A\x02\x01\
+pub static __WIT_BINDGEN_COMPONENT_TYPE: [u8; 554] = *b"\
+\0asm\x0d\0\x01\0\0\x19\x16wit-component-encoding\x04\0\x07\xa5\x03\x01A\x02\x01\
 A\x04\x01B\x04\x01@\x01\x07messages\x01\0\x04\0\x03log\x01\0\x01@\0\0z\x04\0\x0a\
-get-number\x01\x01\x03\0\x1bmyapp:plugin-sdk/host@1.0.0\x05\0\x01B\x15\x01s\x04\0\
-\x11semver-prerelease\x03\0\0\x01s\x04\0\x0csemver-build\x03\0\x02\x01w\x04\0\x16\
+get-number\x01\x01\x03\0\x1eledscape:plugin-sdk/host@1.0.0\x05\0\x01B\x15\x01s\x04\
+\0\x11semver-prerelease\x03\0\0\x01s\x04\0\x0csemver-build\x03\0\x02\x01w\x04\0\x16\
 unix-timestamp-seconds\x03\0\x04\x01k\x01\x01k\x03\x01r\x05\x05major{\x05minor{\x05\
 patch{\x03pre\x06\x05build\x07\x04\0\x06semver\x03\0\x08\x01k\x05\x01r\x03\x04na\
 mes\x07version\x09\x0abuild-time\x0a\x04\0\x0bplugin-info\x03\0\x0b\x01@\0\x01\0\
 \x04\0\x07on-load\x01\x0d\x04\0\x09on-unload\x01\x0d\x01@\0\0\x0c\x04\0\x04info\x01\
-\x0e\x01j\x01s\x01s\x01@\x01\x05inputs\0\x0f\x04\0\x03run\x01\x10\x04\0\x1dmyapp\
-:plugin-sdk/plugin@1.0.0\x05\x01\x04\0%myapp:plugin-sdk/runtime-plugin@1.0.0\x04\
-\0\x0b\x14\x01\0\x0eruntime-plugin\x03\0\0\0G\x09producers\x01\x0cprocessed-by\x02\
-\x0dwit-component\x070.227.1\x10wit-bindgen-rust\x060.41.0";
+\x0e\x01j\x01s\x01s\x01@\x01\x05inputs\0\x0f\x04\0\x03run\x01\x10\x04\0\x20ledsc\
+ape:plugin-sdk/plugin@1.0.0\x05\x01\x04\0(ledscape:plugin-sdk/runtime-plugin@1.0\
+.0\x04\0\x0b\x14\x01\0\x0eruntime-plugin\x03\0\0\0G\x09producers\x01\x0cprocesse\
+d-by\x02\x0dwit-component\x070.227.1\x10wit-bindgen-rust\x060.41.0";
 #[inline(never)]
 #[doc(hidden)]
 pub fn __link_custom_section_describing_imports() {
